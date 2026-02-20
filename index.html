@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Treino Igor - SM</title>
+    <style>
+        :root {
+            --primary: #d4af37; 
+            --bg: #000000;
+            --card: #1c1c1e;
+            --text: #ffffff;
+            --accent: #2c2c2e;
+        }
+        body { font-family: -apple-system, system-ui; background: var(--bg); color: var(--text); margin: 0; padding: env(safe-area-inset-top) 15px 40px; }
+        h1 { text-align: center; color: var(--primary); font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 20px; }
+        .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 15px; -webkit-overflow-scrolling: touch; }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn { background: var(--card); border: none; color: #8e8e93; padding: 12px 24px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .tab-btn.active { background: var(--primary); color: #000; }
+        .exercise-card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 12px; position: relative; border: 1px solid #333; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+        .ex-name { font-size: 1.1rem; font-weight: 700; max-width: 85%; }
+        .method-tag { display: inline-block; background: var(--accent); color: var(--primary); font-size: 0.7rem; font-weight: 800; padding: 4px 8px; border-radius: 5px; text-transform: uppercase; margin-bottom: 8px; }
+        .stats { font-size: 0.95rem; color: #aeaeb2; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; }
+        .info-box { font-size: 0.85rem; color: #636366; font-style: italic; border-top: 1px solid #2c2c2e; margin-top: 10px; padding-top: 8px; }
+        input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--primary); cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h1>SÃO MIGUELITO - AVANÇADO</h1>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="show('A')">TREINO A</button>
+    <button class="tab-btn" onclick="show('B')">TREINO B</button>
+    <button class="tab-btn" onclick="show('C')">TREINO C</button>
+    <button class="tab-btn" onclick="show('D')">TREINO D</button>
+    <button class="tab-btn" onclick="show('E')">TREINO E</button>
+</div>
+
+<div id="display"></div>
+
+<script>
+const data = {
+    'A': [
+        { n: "00-CORRIDA OU BIKE", s: "1X", r: "35 A 40 MIN", d: "-", m: "AQUECIMENTO", i: "Cardio inicial." },
+        { n: "01-REMADA ABERTA BARRA LONGA", s: "4", r: "12", d: "1:30", m: "TRADICIONAL", i: "Foco em costas." },
+        { n: "02-PUXADA SUPINADA NO PULLEY", s: "4", r: "12", d: "1:00", m: "ISOMETRIA", i: "SEGURA EMBAIXO 2 SEG. EM TODAS." },
+        { n: "03-PUXADA ABERTA BARRA LONGA", s: "3", r: "6 + (drop) 8 + (drop) 10", d: "1:30", m: "DROP-SET", i: "Diminua o peso em cada sequência." },
+        { n: "04-REMADA ABERTA PUXADOR BAIXO", s: "4", r: "12", d: "1:30", m: "TRADICIONAL", i: "Barra longa." },
+        { n: "05-CRUCIFIXO INVERTIDO MÁQUINA", s: "3", r: "12", d: "1:00", m: "TRADICIONAL", i: "Deltoide posterior." },
+        { n: "06-ROSCA BÍCEPS HALTER SENTADO", s: "4", r: "12", d: "1:00", m: "TRADICIONAL", i: "Bíceps isolado." },
+        { n: "07-ROSCA BÍCEPS BARRA W", s: "4", r: "7 + Desc. 10s + 7", d: "1:00", m: "REST-PAUSE", i: "Foco em hipertrofia." }
+    ],
+    'B': [
+        { n: "00-CORRIDA OU BIKE", s: "1X", r: "40 MIN", d: "-", m: "CARDIO", i: "Aeróbico." },
+        { n: "01-SUPINO RETO BARRA LIVRE", s: "4", r: "10", d: "1:00", m: "SUPER SLOW", i: "Execução muito lenta." },
+        { n: "02-SUPINO INCLINADO HALTERES", s: "4", r: "12", d: "1:00", m: "TRADICIONAL", i: "Foco em peito superior." },
+        { n: "03-CRUCIFIXO CROSS POLIA ALTA", s: "4", r: "8 + (drop) 10", d: "1:30", m: "DROP-SET", i: "Peitoral." },
+        { n: "04-CRUCIFIXO PEITORAL MÁQUINA", s: "1", r: "10", d: "0", m: "SUPERSÉRIE", i: "Combine com flexão." },
+        { n: "05-FLEXÃO DE BRAÇOS SOLO", s: "1", r: "12", d: "1:00", m: "SUPERSÉRIE", i: "Braços abertos." },
+        { n: "06-ABDOMINAL COM RODINHA", s: "6", r: "20", d: "1:00", m: "TRADICIONAL", i: "Core estável." }
+    ],
+    'C': [
+        { n: "00-CORRIDA OU BIKE", s: "1X", r: "30 A 40 MIN", d: "-", m: "CARDIO", i: "Aquecimento pernas." },
+        { n: "01-AGACHAMENTO BARRA LIVRE", s: "4", r: "10 A 12", d: "1:00", m: "TRADICIONAL", i: "PROGRESSÃO DE CARGA." },
+        { n: "02-AGACHAMENTO BÚLGARO HALTERES", s: "4", r: "10(D) + 10(E)", d: "1:30", m: "TRADICIONAL", i: "Equilíbrio e força." },
+        { n: "03-CADEIRA FLEXORA", s: "3", r: "8 + (drop) 10", d: "1:30", m: "DROP-SET", i: "Posterior de coxa." },
+        { n: "04-CADEIRA EXTENSORA UNILATERAL", s: "4", r: "6(D)+6(E)+6(D)+6(E)", d: "1:00", m: "TRADICIONAL", i: "Sem descanso entre pernas." },
+        { n: "05-LEG PRESS 45° PARALELAS", s: "5", r: "12", d: "1:30", m: "TRADICIONAL", i: "PROGRESSÃO DE CARGA." },
+        { n: "06-CADEIRA ADUTORA", s: "3", r: "15", d: "1:00", m: "TRADICIONAL", i: "Interno de coxa." },
+        { n: "07-FLEXÃO PLANTAR LEG PRESS", s: "4", r: "20", d: "1:00", m: "TRADICIONAL", i: "Panturrilhas." }
+    ],
+    'D': [
+        { n: "00-CORRIDA MODERADA", s: "1X", r: "30 MIN", d: "-", m: "CARDIO", i: "Moderado." },
+        { n: "01-DESENV. ABERTO BARRA LONGA", s: "4", r: "12", d: "0", m: "SUPERSÉRIE", i: "Combine com halteres." },
+        { n: "02-DESENV. ABERTO HALTER UNILAT.", s: "4", r: "10(D) + 10(E)", d: "1:30", m: "SUPERSÉRIE", i: "Halteres." },
+        { n: "03-ABDUÇÃO OMBRO BANCO INCLIN.", s: "3", r: "10(D) + 10(E)", d: "1:30", m: "TRADICIONAL", i: "Isolamento lateral." },
+        { n: "04-ABDUÇÃO OMBRO SEGURA EM CIMA", s: "4", r: "10(D) + 10(E)", d: "1:00", m: "TRADICIONAL", i: "Pico de contração." },
+        { n: "05-FLEXÃO OMBRO BANCO INCLIN.", s: "3", r: "12", d: "1:00", m: "TRADICIONAL", i: "Frontal de ombro." },
+        { n: "06-ENCOLHIMENTO COM HALTERES", s: "7", r: "20", d: "1:00", m: "FST-7", i: "Volume para trapézio." }
+    ],
+    'E': [
+        { n: "00-CORRIDA MODERADA", s: "1X", r: "40 MIN", d: "-", m: "CARDIO", i: "Gasto calórico." },
+        { n: "01-ROSCA BÍCEPS HALTER SENTADO", s: "4", r: "12", d: "1:00", m: "TRADICIONAL", i: "Bíceps." },
+        { n: "02-ROSCA CONCENTRADA HALTER", s: "3", r: "10", d: "1:30", m: "TRADICIONAL", i: "Pico do bíceps." },
+        { n: "03-ROSCA BÍCEPS BARRA W", s: "3", r: "7+7+4 (Rest-Pause)", d: "1:30", m: "REST PAUSE", i: "7 rep + 10s + 7 rep + 10s + 4 rep." },
+        { n: "04-TRÍCEPS UNILATERAL NO CROSS", s: "4", r: "12(D) + 12(E)", d: "0:30", m: "TRADICIONAL", i: "Tríceps polia." },
+        { n: "05-TRÍCEPS TESTA CORDA CROSS", s: "3", r: "12", d: "1:30", m: "TRADICIONAL", i: "Extensão de cotovelo." },
+        { n: "06-TRÍCEPS BARRA V NO CROSS", s: "7", r: "12", d: "1:00", m: "FST-7", i: "Pump final braços." }
+    ]
+};
+
+function show(tab) {
+    const display = document.getElementById('display');
+    const btns = document.querySelectorAll('.tab-btn');
+    btns.forEach(b => b.classList.toggle('active', b.innerText.includes(tab)));
+
+    display.innerHTML = data[tab].map(ex => `
+        <div class="exercise-card">
+            <div class="header">
+                <div class="ex-name">${ex.n}</div>
+                <input type="checkbox">
+            </div>
+            <div class="method-tag">${ex.m}</div>
+            <div class="stats">
+                <span><strong>Séries:</strong> ${ex.s}</span>
+                <span><strong>Reps:</strong> ${ex.r}</span>
+                <span><strong>Desc:</strong> ${ex.d}</span>
+            </div>
+            <div class="info-box">${ex.i}</div>
+        </div>
+    `).join('');
+}
+show('A');
+</script>
+</body>
+</html>
